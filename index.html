@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RESP autopilot demo · Embark Amplify</title>
+<title>RESP autopilot demo (no voice) · Embark Amplify</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -179,6 +179,10 @@ s.was{font-size:13px;font-weight:500;color:var(--muted);margin-left:6px}
 .giftf .err{display:block;color:#c0392b;font-weight:600;font-size:12px;margin-top:4px}
 .gnote{margin-top:10px;background:var(--grant-bg);color:var(--text);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5}
 .gnote b{font-weight:700}
+.dctl{display:flex;gap:8px;align-items:center}
+.dvoice{font:inherit;font-size:13px;font-weight:600;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+.dvoice[aria-pressed=false]{color:var(--muted)}
+.dvsel{font:inherit;font-size:12px;max-width:190px;padding:8px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text)}
 .dplay{font:inherit;font-size:14px;font-weight:700;padding:10px 18px;border-radius:999px;border:0;background:var(--brand);color:#fff;cursor:pointer}
 .dplay:hover{background:var(--brand-deep)}
 .dplay.stop{background:var(--text)}
@@ -209,6 +213,30 @@ body.demoing main{padding-top:130px}
 .mbtn{display:inline-block;background:#594FF0;color:#fff;font-weight:700;font-size:15px;padding:10px 22px;border-radius:999px;margin:4px 0 6px;transition:transform .2s,box-shadow .2s}
 .mbtn.press{transform:scale(.95);box-shadow:0 0 0 8px rgba(89,79,240,.25)}
 .mfoot{font-size:12px!important;color:#8D8AA6!important;margin:10px 0 0!important}
+.rcard{width:min(560px,100%);background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(23,21,58,.4);color:#17153A;padding:0 0 18px}
+.rh{display:flex;justify-content:space-between;align-items:center;background:#E1F4EC;padding:14px 22px;border-bottom:1px solid #C9E8DB}
+.rt{font-size:15px;font-weight:800;color:#0F6E50}
+.rw{font-size:12px;color:#3D7A64}
+.rrow{display:flex;align-items:center;gap:14px;margin:16px 22px 0;padding:12px 14px;border-radius:12px;background:#EFEEFF;box-shadow:inset 3px 0 0 #594FF0}
+.rrow b{display:block;font-size:15px}
+.rrow span{font-size:12px;color:#5B5878}
+.rg{font-size:18px;font-weight:800;margin-left:auto}
+.rtag{font-size:11px!important;font-weight:700;color:#3D34C4!important;background:#fff;padding:3px 8px;border-radius:999px}
+.rtp{margin:12px 22px 14px;font-size:14px;line-height:1.5;color:#4B4870}
+.rbtn{display:inline-block;margin:0 22px;background:#594FF0;color:#fff;font-weight:700;font-size:15px;padding:10px 22px;border-radius:999px;transition:transform .2s,box-shadow .2s,background .2s}
+.rbtn.press{transform:scale(.95);box-shadow:0 0 0 8px rgba(89,79,240,.25)}
+.rbtn.sent{background:#0F6E50}
+.dtitle{position:fixed;inset:0;z-index:45;background:#17153A;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:20px;animation:dtin .35s ease-out both}
+.dtitle[hidden]{display:none}
+.dtitle p{margin:0}
+.dt1{font-size:14px;font-weight:700;letter-spacing:.08em;color:#B9B4FF;text-transform:uppercase}
+.dt2{font-size:44px;font-weight:800;letter-spacing:-.02em;margin:6px 0 8px!important}
+.dt3{font-size:16px;color:#C9C6E4}
+@keyframes dtin{from{opacity:0;transform:scale(.97)}}
+.drepfull{position:fixed;inset:0;background:rgba(23,21,58,.55);z-index:40;display:flex;justify-content:center;padding:128px 12px 12px;transition:opacity .4s}
+.drepfull[hidden]{display:none}
+.dclose{position:absolute;right:max(16px,calc(50% - 610px));bottom:24px;z-index:2;font:inherit;font-size:13px;font-weight:700;padding:9px 16px;border-radius:999px;border:0;background:#17153A;color:#fff;cursor:pointer;box-shadow:0 6px 20px rgba(23,21,58,.35)}
+.drepfull iframe{width:min(1240px,100%);height:100%;border:0;border-radius:16px;background:#f6f5fc;box-shadow:0 20px 60px rgba(23,21,58,.45)}
 ul.chg{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
 ul.chg li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:14px;color:var(--sub);line-height:1.5}
 ul.chg li:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand);margin:8px 0 0 6px}
@@ -221,7 +249,7 @@ ul.chg li b{color:var(--text);font-weight:700}
 <main>
 <div class="top">
   <div><p class="team">TEAM EMBARK AMPLIFY</p><h1>Autopilot contributions</h1></div>
-  <div class="dctl"><button type="button" id="dPlay" class="dplay"><span aria-hidden="true">&#9654;</span> Play 30-second demo</button></div>
+  <div class="dctl"><button type="button" id="dVoice" class="dvoice" aria-pressed="true" hidden>&#128264; Voice-over on</button><select id="dVoiceSel" class="dvsel" aria-label="Voice" hidden></select><button type="button" id="dPlay" class="dplay"><span aria-hidden="true">&#9654;</span> Play 30-second demo</button></div>
 </div>
 
 <div class="presets">
@@ -403,6 +431,7 @@ ul.chg li b{color:var(--text);font-weight:700}
     <div class="mb"><p>Hi John,</p><p>Your quarterly grant check is ready in your Embark account. Log in to see how much you can still get in grants.</p><span class="mbtn" id="dMailBtn">Log in to Embark</span><p class="mfoot">We never ask for your password or SIN by email. Unsubscribe · Embark contact details</p></div>
   </div>
 </div>
+
 <div class="dbar" id="dBar" hidden role="status" aria-live="polite">
   <div class="dtop"><span class="dstep" id="dStep"></span><span class="dkeys">Space pause · → next · Esc stop</span></div>
   <p class="dcap" id="dCap"></p>
@@ -672,20 +701,26 @@ function resetDemo(){
   view='auto';press($('vA'),true);press($('vC'),false);
   load(0);
 }
+function hideRep(){}
+function loadRep(){}
+function showRep(){}
+function hideTitle(){}
+function hideRepFull(){}
+function repDo(fn){}
 function hideMail(){var m=$('dMail');m.hidden=true;m.classList.remove('out');$('dMailBtn').classList.remove('press');}
 var steps=[
   {ms:3500,cap:'Families with unused grant get a quarterly email. No amounts, nothing private, just a reason to log in.',
    run:function(){window.scrollTo({top:0});spot([]);var m=$('dMail');m.classList.remove('out');m.hidden=false;
      setTimeout(function(){if(D.on&&D.i===0)$('dMailBtn').classList.add('press');},2000);
      setTimeout(function(){if(D.on&&D.i===0)m.classList.add('out');},3000);}},
-  {ms:6000,cap:'Maya’s $200 debit is leaving $2,600 of government grant on the table.',
-   run:function(){hideMail();goTo($('dHero'));spot([$('dHero')]);}},
-  {ms:7500,cap:'Autopilot moves her to $420 a month, collects every grant dollar left, and shows the full schedule first.',
-   run:function(){var o=document.querySelector('.opts');goTo(o);spot([o]);setTimeout(function(){if(D.on&&D.i===2){goTo($('steps'));spot([o,$('steps')]);}},3300);}},
-  {ms:6000,cap:'Grandma sends $1,000. Autopilot lowers her limit for a year, and she still gets the full grant.',
+  {ms:5800,cap:'Maya’s $200 debit is leaving $2,600 of government grant on the table.',
+   run:function(){hideMail();hideRep();goTo($('dHero'));spot([$('dHero')]);}},
+  {ms:6800,cap:'Autopilot moves her to $420 a month, collects every grant dollar left, and shows the full schedule first.',
+   run:function(){var o=document.querySelector('.opts');goTo(o);spot([o]);setTimeout(function(){if(D.on&&D.i===2){goTo($('steps'));spot([o,$('steps')]);}},3800);}},
+  {ms:5000,cap:'Grandma sends $1,000. Autopilot lowers her limit for a year, and she still gets the full grant.',
    run:function(){var f=$('bud').closest('.field'),g=document.querySelector('.giftf');goTo(f);spot([g]);setTimeout(function(){if(D.on&&D.i===3){$('gY').click();spot([g,f]);}},1200);}},
-  {ms:5500,cap:'One approval, a notice before every change, pause anytime.',
-   run:function(){var c=document.querySelector('.cta');goTo($('dApprove'));spot([$('chg'),c]);setTimeout(function(){if(D.on&&D.i===4&&!approved){$('ok').click();spot([$('chg'),document.querySelector('.cta')]);}},1800);}}
+  {ms:5000,cap:'One approval, a notice before every change, pause anytime.',
+   run:function(){var c=document.querySelector('.cta');goTo($('dApprove'));spot([$('chg'),c]);setTimeout(function(){if(D.on&&D.i===4&&!approved){$('ok').click();spot([$('chg'),document.querySelector('.cta')]);}},3000);}}
 ];
 var TOTALMS=steps.reduce(function(a,x){return a+x.ms},0);
 
@@ -697,10 +732,53 @@ function tick(){
   if(!D.paused&&el>=steps[D.i].ms){next();if(!D.on)return;}
   D.raf=requestAnimationFrame(tick);
 }
+var VO=['Customer gets a quarterly email about missing grants.',
+ 'When they log in, they see the grant they are missing.',
+ 'Autopilot recommends how much to contribute to get the maximum grant, and shows the full schedule.',
+ 'If a gift comes in, Autopilot adjusts the monthly amount.',
+ 'Finally, they review the changes and click approve.'];
+var TRACK_SRC="";
+var OFFS=[0.5,4.0,9.8,16.6,21.6];
+var track=null,useRec=true,curClip=null;
+function recInit(){if(track)return;try{track=new Audio(TRACK_SRC);track.preload='auto';}catch(e){useRec=false;}}
+function startTrack(){return;recInit();if(!track)return;try{track.muted=!voiceOn;track.currentTime=0;var p=track.play();curClip=track;if(p&&p.catch)p.catch(function(){});}catch(e){}}
+function unlockRec(){startTrack();}
+function playClip(i){if(!track)return true;try{if(Math.abs(track.currentTime-OFFS[i])>0.6)track.currentTime=OFFS[i];if(track.paused&&D.on&&!D.paused){var p=track.play();if(p&&p.catch)p.catch(function(){});}}catch(e){}return true;}
+function stopClip(){if(track){try{track.pause();track.currentTime=0;}catch(e){}}curClip=null;}
+var voiceOn=false,voice=null,canSpeak=false;
+var MALE=/Andrew|Brian|Guy|Christopher|Eric|Davis|Roger|Steffan|Ryan|Liam|Thomas|Daniel|Aaron|Evan|Nathan|Tom|Alex|Arthur|Oliver|Reed|Rocko|Male|Matthew|Justin|Joey|Stephen/i;
+var FEMALE=/Female|Aria|Jenny|Ava|Emma|Michelle|Sonia|Libby|Samantha|Victoria|Karen|Moira|Tessa|Fiona|Susan|Zira|Hazel|Clara|Nicky|Allison|Joanna|Salli|Kendra|Kimberly|Ivy|Serena/i;
+function score(x){var n=x.name||'',sc=0;
+  if(!x.lang||x.lang.toLowerCase().indexOf('en')!==0)return -1;
+  if(MALE.test(n)&&!FEMALE.test(n))sc+=50;
+  if(/Natural|Neural|Online|Premium|Enhanced/i.test(n))sc+=30;
+  if(/Google/.test(n))sc+=10;
+  if(/en-(CA|US)/i.test(x.lang))sc+=8;else if(/en-GB/i.test(x.lang))sc+=5;
+  if(/Fred|Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Hysterical|Junior|Ralph|Trinoids|Whisper|Zarvox|Good News|Jester|Organ|Superstar/i.test(n))sc-=100;
+  return sc;}
+var voices=[];
+function pickVoice(){
+  if(!canSpeak)return;voices=(speechSynthesis.getVoices()||[]).filter(function(x){return score(x)>=0}).sort(function(a,b){return score(b)-score(a)});
+  var sel=$('dVoiceSel'),cur=sel.value;
+  sel.innerHTML=voices.map(function(x,i){return '<option value="'+i+'">'+x.name.replace(/</g,'')+' ('+x.lang+')</option>'}).join('');
+  sel.hidden=voices.length<2;
+  var keep=voices.findIndex(function(x){return x.name===cur});
+  if(cur&&keep>-1){sel.value=keep;voice=voices[keep];}else{voice=voices[0]||null;sel.value=0;}
+}
+function say(t){
+  if(!canSpeak||!voiceOn)return;
+  try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);if(voice)u.voice=voice;u.lang=voice?voice.lang:'en-CA';u.rate=1.05;u.pitch=0.95;speechSynthesis.speak(u);}catch(e){}
+}
+function hush(){stopClip();if(canSpeak){try{speechSynthesis.cancel();}catch(e){}}}
+if(canSpeak){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice;}catch(e){}}
+$('dVoice').hidden=true;$('dVoice').style.display='none';$('dVoiceSel').hidden=true;$('dVoiceSel').style.display='none';
+$('dVoiceSel').addEventListener('change',function(){voice=voices[+this.value]||voice;say('Hi, I’ll be narrating the demo.');});
+$('dVoice').addEventListener('click',function(){voiceOn=!voiceOn;if(track)track.muted=!voiceOn;this.setAttribute('aria-pressed',voiceOn);this.innerHTML=voiceOn?'&#128264; Voice-over on':'&#128263; Voice-over off';if(!voiceOn)hush();});
 function show(i){
   D.i=i;D.elapsed=0;D.t0=performance.now();
   $('dStep').textContent='STEP '+(i+1)+' OF '+TOTAL;
   $('dCap').textContent=steps[i].cap;
+  if(!playClip(i))say(VO[i]);
   steps[i].run();
 }
 function next(){
@@ -715,6 +793,7 @@ function finish(){
 }
 function startDemo(){
   stopDemo(true);
+  startTrack();
   resetDemo();
   D.on=true;D.paused=false;document.body.classList.add('demoing');
   $('dBar').hidden=false;$('dPlay').innerHTML='<span aria-hidden="true">&#9632;</span> Stop demo';$('dPlay').classList.add('stop');
@@ -722,10 +801,11 @@ function startDemo(){
   setTimeout(function(){if(D.on){show(0);D.raf=requestAnimationFrame(tick);}},500);
 }
 function stopDemo(quiet){
-  hideMail();D.on=false;cancelAnimationFrame(D.raf);spot([]);
+  hush();hideMail();hideRep();hideRepFull();D.on=false;cancelAnimationFrame(D.raf);spot([]);
   $('dBar').hidden=true;document.body.classList.remove('demoing');
-  $('dPlay').innerHTML='<span aria-hidden="true">&#9654;</span> Play 30-second demo';$('dPlay').classList.remove('stop');
+  $('dPlay').innerHTML='<span aria-hidden="true">&#9654;</span> Play demo';$('dPlay').classList.remove('stop');
 }
+loadRep();
 $('dPlay').addEventListener('click',function(){
   if(D.on)stopDemo();else startDemo();
 });
@@ -735,7 +815,7 @@ document.addEventListener('keydown',function(e){
   else if(D.on&&(e.key==='ArrowRight')){e.preventDefault();next();}
   else if(D.on&&(e.key===' '||e.code==='Space')&&e.target===document.body){
     e.preventDefault();
-    if(D.paused){D.paused=false;D.t0=performance.now();}else{D.paused=true;D.elapsed+=performance.now()-D.t0;}
+    if(D.paused){D.paused=false;D.t0=performance.now();if(track&&D.on)try{track.play();}catch(x){}if(canSpeak)try{speechSynthesis.resume();}catch(x){}}else{D.paused=true;D.elapsed+=performance.now()-D.t0;if(track)try{track.pause();}catch(x){}if(canSpeak)try{speechSynthesis.pause();}catch(x){}}
     $('dStep').textContent=(D.paused?'PAUSED · ':'')+'STEP '+(D.i+1)+' OF '+TOTAL;
   }
 });
